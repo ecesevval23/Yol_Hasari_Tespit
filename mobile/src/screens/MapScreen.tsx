@@ -17,7 +17,7 @@ import {
   GeoLocation,
 } from '../types/damage';
 import { captureCurrentLocation, formatCoordinates } from '../services/locationHelper';
-import { exportRecordsAsPdf } from '../services/reportExport';
+import { shareRecordsSummary } from '../services/reportExport';
 import { DAMAGE_TRANSLATIONS, Language, STRINGS } from '../i18n/translations';
 
 interface Props {
@@ -239,7 +239,7 @@ export const MapScreen: React.FC<Props> = ({ records, lang, onPressNewScan }) =>
           <View style={{ gap: 8 }}>
             <TouchableOpacity
               style={styles.iconBtn}
-              onPress={() => exportRecordsAsPdf([selectedRecord])}
+              onPress={() => shareRecordsSummary([selectedRecord])}
             >
               <Ionicons name="share-outline" size={20} color="#1D4ED8" />
             </TouchableOpacity>

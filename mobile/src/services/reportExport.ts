@@ -1,7 +1,6 @@
 import { Share } from 'react-native';
 import * as Print from 'expo-print';
-import * as Sharing from 'expo-sharing';
-import { File, Paths } from 'expo-file-system';
+import { File } from 'expo-file-system';
 import { DamageRecord } from '../types/damage';
 import { formatCoordinates } from './locationHelper';
 
@@ -50,6 +49,53 @@ async function toBase64Image(uri: string): Promise<string | null> {
   }
 }
 
+/**
+ * Shares one or more verified damage records directly to WhatsApp, Mail,
+ * Telegram, Notes, or any other app via the OS native Share Sheet.
+ */
+export async function shareRecordsSummary(records: DamageRecord[]): Promise<void> {
+  if (records.length === 0) return;
+
+  const blocks = records.map((rec, idx) => {
+    const active = rec.detections.filter((d) => d.status !== 'rejected');
+    const damagesText =
+      active.length === 0
+        ? 'Hasar tespit edilmedi'
+        : active
+            .map(
+              (d) =>
+                `• ${d.finalClassCode} - ${d.finalDamageName} (%${Math.round(
+                  d.confidence * 100
+                )})`
+            )
+            .join('\n');
+
+    const mapsLine = rec.location
+      ? `Harita: https://www.google.com/maps?q=${rec.location.latitude},${rec.location.longitude}`
+      : 'Harita: Konum bilgisi yok';
+
+    return [
+      records.length > 1 ? `--- Kayıt #${idx + 1} ---` : 'Yol Hasarı Bildirimi',
+      `Tarih: ${formatDateTR(rec.createdAt)}`,
+      `Konum: ${formatCoordinates(rec.location)}`,
+      mapsLine,
+      `Hasarlar:\n${damagesText}`,
+      rec.notes ? `Not: ${rec.notes}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+  });
+
+  await Share.share({
+    title: 'Yol Hasarı Bildirimi',
+    message: blocks.join('\n\n'),
+  });
+}
+
+/**
+ * Generates an official formatted PDF report with embedded photos and opens
+ * the OS native Save-as-PDF / Print sheet.
+ */
 export async function exportRecordsAsPdf(records: DamageRecord[]): Promise<void> {
   const reportDate = formatDateTR(new Date().toISOString());
 
@@ -128,23 +174,22 @@ export async function exportRecordsAsPdf(records: DamageRecord[]): Promise<void>
       <body>
         <h1>Yol Hasarı Tespit ve Bildirim Raporu</h1>
         <div class="subtitle">
-          TÜBİTAK 2209-A Araştırma Prototipi • Fırat Üniversitesi • Rapor Tarihi: ${escapeHtml(reportDate)} • Toplam Kayıt: ${records.length}
+          Rapor Tarihi: ${escapeHtml(reportDate)} • Toplam Kayıt: ${records.length}
         </div>
         ${cardsHtml.join('')}
         <div class="footer">
-          Bu rapor kullanıcı doğrulamalı derin öğrenme prototipi (YOLOv8n) tarafından oluşturulmuştur. Resmî bildirim kanallarında destekleyici belge olarak kullanılabilir.
+          Bu rapor kullanıcı doğrulamalı derin öğrenme sistemi (YOLOv8n) tarafından oluşturulmuştur.
         </div>
       </body>
     </html>
   `;
 
-  // Open native Save-as-PDF / Print dialog directly (reliable on all Android & iOS devices)
   await Print.printAsync({ html });
 }
 
 export async function exportRecordsAsJson(records: DamageRecord[]): Promise<void> {
   const payload = {
-    project: 'Mobil Kamera Tabanlı Yol Hasarı Tespiti (TÜBİTAK 2209-A)',
+    project: 'Yol Hasarı Tespit Sistemi',
     exported_at: new Date().toISOString(),
     record_count: records.length,
     records: records.map((r) => ({
@@ -160,23 +205,8 @@ export async function exportRecordsAsJson(records: DamageRecord[]): Promise<void
     })),
   };
 
-  const jsonText = JSON.stringify(payload, null, 2);
-  try {
-    const outFile = new File(Paths.cache, `yol_hasari_raporu_${Date.now()}.json`);
-    outFile.write(jsonText);
-    const canShare = await Sharing.isAvailableAsync();
-    if (canShare) {
-      await Sharing.shareAsync(outFile.uri, {
-        mimeType: 'application/json',
-        dialogTitle: 'JSON Raporunu Paylaş',
-      });
-      return;
-    }
-  } catch {
-    // Fallback to native text share if FileProvider denies file sharing
-  }
   await Share.share({
     title: 'Yol Hasarı JSON Raporu',
-    message: jsonText,
+    message: JSON.stringify(payload, null, 2),
   });
 }

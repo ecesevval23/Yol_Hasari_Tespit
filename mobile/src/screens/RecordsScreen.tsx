@@ -18,7 +18,11 @@ import {
   PredictionResponse,
 } from '../types/damage';
 import { formatCoordinates } from '../services/locationHelper';
-import { exportRecordsAsJson, exportRecordsAsPdf } from '../services/reportExport';
+import {
+  exportRecordsAsJson,
+  exportRecordsAsPdf,
+  shareRecordsSummary,
+} from '../services/reportExport';
 import { mockPredictRoadDamage, predictRoadDamage } from '../services/api';
 import { DAMAGE_TRANSLATIONS, STRINGS } from '../i18n/translations';
 
@@ -253,10 +257,12 @@ export const RecordsScreen: React.FC<Props> = ({
                   <View style={styles.cardActions}>
                     <TouchableOpacity
                       style={styles.smallAction}
-                      onPress={() => handleExportPdf([rec])}
+                      onPress={() => shareRecordsSummary([rec])}
                     >
-                      <Ionicons name="share-outline" size={18} color="#1D4ED8" />
-                      <Text style={styles.smallActionText}>{t.sharePdf}</Text>
+                      <Ionicons name="share-social-outline" size={18} color="#1D4ED8" />
+                      <Text style={styles.smallActionText}>
+                        {lang === 'tr' ? 'Paylaş' : 'Share'}
+                      </Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={styles.smallActionDanger}
