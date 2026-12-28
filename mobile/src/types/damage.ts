@@ -145,8 +145,8 @@ export interface AppSettings {
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  apiBaseUrl: 'http://192.168.1.100:8000',
+  apiBaseUrl: 'https://yol-hasari-tespit-api.onrender.com',
   mockMode: false,
-  timeoutMs: 30000,
+  timeoutMs: 60000,
   language: 'tr',
 };

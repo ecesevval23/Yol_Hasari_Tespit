@@ -103,7 +103,16 @@ export async function loadSettings(): Promise<AppSettings> {
   try {
     const raw = await AsyncStorage.getItem(KEYS.SETTINGS);
     if (!raw) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<AppSettings>) };
+    const parsed = JSON.parse(raw) as Partial<AppSettings>;
+    const merged: AppSettings = { ...DEFAULT_SETTINGS, ...parsed };
+    // Migrate old placeholder local IP to the live Render cloud backend automatically
+    if (!merged.apiBaseUrl || merged.apiBaseUrl === 'http://192.168.1.100:8000') {
+      merged.apiBaseUrl = DEFAULT_SETTINGS.apiBaseUrl;
+    }
+    if (merged.timeoutMs < 60000) {
+      merged.timeoutMs = DEFAULT_SETTINGS.timeoutMs;
+    }
+    return merged;
   } catch {
     return DEFAULT_SETTINGS;
   }
