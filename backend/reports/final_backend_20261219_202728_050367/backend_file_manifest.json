@@ -1,0 +1,347 @@
+[
+  {
+    "relative_path": "app/__init__.py",
+    "size_bytes": 31,
+    "sha256": "1f62613aac3d75ca46b2f7db464b5bbd03775845a32baa932853a4d1af3fa2ec"
+  },
+  {
+    "relative_path": "app/detector.py",
+    "size_bytes": 7667,
+    "sha256": "8eb49f00e7bbb94aa028901cdc84439a73fc45b595bd8f1d36fa6acfce56d3d1"
+  },
+  {
+    "relative_path": "app/image_validation.py",
+    "size_bytes": 4238,
+    "sha256": "5cf4438494bc595058676d047e94d986108221f2953a5236f8fa8e09a88a57ab"
+  },
+  {
+    "relative_path": "app/main.py",
+    "size_bytes": 5377,
+    "sha256": "526c54a677c8d9a6b5c8e376ba8aad19ae5a7e9260a1bbdb3739e71a0a9dd1e8"
+  },
+  {
+    "relative_path": "app/schemas.py",
+    "size_bytes": 2390,
+    "sha256": "79982034e559cffd1f3f518285de2a5bf77df6aca30b376c1405357e7b646746"
+  },
+  {
+    "relative_path": "configs/api_config.json",
+    "size_bytes": 391,
+    "sha256": "68338509d11904bb631a34d1a2bd5fe1e07aac37b1e7ef2605ea3c2777a9b5ed"
+  },
+  {
+    "relative_path": "configs/model_config.json",
+    "size_bytes": 946,
+    "sha256": "cec2f8ff40151840f4d66758a3aa9d919a6028f99a4c33d6564043bad60d4b06"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/API_DOKUMANTASYONU.md",
+    "size_bytes": 6799,
+    "sha256": "639de87e6a039890c89826e92fdbc0ba2df13fe5a802f02700149f96ad3fb443"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/MOBIL_GELISTIRICI_REHBERI.md",
+    "size_bytes": 1578,
+    "sha256": "fff0c00d87c3bc7281163813d6d47732c93c6baa3b59a0e36e6256ef3876936c"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/documentation_report.json",
+    "size_bytes": 1733,
+    "sha256": "6742742841c66fe47b521e05a18a1582137cb2d5e399445ae93fd50814054b62"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/classes.json",
+    "size_bytes": 455,
+    "sha256": "741185cde339e27df1ee1fda98faacdac5821a965d55edb2f30c8c3117fcbefc"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_01_empty_file.json",
+    "size_bytes": 109,
+    "sha256": "f6064b1ba5a7f7d4a5030767ec0d28a6fae7437d876961adbf006027c34fb52d"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_02_invalid_image.json",
+    "size_bytes": 135,
+    "sha256": "914c6333796d49778ee9b301e9f8e5a0f1db188c97bbe6ac8981f799a1640693"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_03_unsupported_media_type.json",
+    "size_bytes": 136,
+    "sha256": "770c292d5103ca09808f9831176431b4dfc0d8f38f88113e935b16bb68c26a75"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_04_unsupported_extension.json",
+    "size_bytes": 127,
+    "sha256": "21011a036dc14a9db31af78e9655996eba130d011d23c47c985dac0af693155b"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_05_format_mismatch.json",
+    "size_bytes": 144,
+    "sha256": "87899e7b74d2b9b96a618cf20b264929b05ed4fb03e60e899ef920c1a3421941"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_06_invalid_image_dimensions.json",
+    "size_bytes": 158,
+    "sha256": "a910caa1304e82d1ffa8e27fbc6c2dae4acf0226ca7c2dd72101fbe2516587b2"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_07_invalid_image_dimensions.json",
+    "size_bytes": 158,
+    "sha256": "a910caa1304e82d1ffa8e27fbc6c2dae4acf0226ca7c2dd72101fbe2516587b2"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_08_file_too_large.json",
+    "size_bytes": 121,
+    "sha256": "62fc948afb60aa85d9313cb8e36afec64cf2ddd03d1be69d0bf22db1bd9bb163"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_09_invalid_request.json",
+    "size_bytes": 127,
+    "sha256": "6140154a08d517175c30a87b3c79781b9516f3533b7ccfae4529b01cca50b8c7"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/error_10_http_error.json",
+    "size_bytes": 119,
+    "sha256": "d4aa71cb081385d888a1852c95e204a34db55c490f252c24bb4300bf2ef50e0b"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/health_success.json",
+    "size_bytes": 187,
+    "sha256": "fe8df3b97162cc821fe2b0f56450a98710955aab6e45214ed572b128316911f1"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/prediction_no_damage.json",
+    "size_bytes": 298,
+    "sha256": "df2876e7d6722bdbe0c3db966bbadcc7bd6db0d1ab40015ccad28afa2192b5a2"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/examples/prediction_success.json",
+    "size_bytes": 601,
+    "sha256": "f9a72f961d8a2c4e47a1949b1c1ed4bb7e2d8ae004013a5573bcc19f4fef426e"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/file_manifest.json",
+    "size_bytes": 3252,
+    "sha256": "7a83a30299ca08325256dc337f90eb2e89f025d6031c91c55f8d51deefe01052"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/mobile_api_contract.json",
+    "size_bytes": 3536,
+    "sha256": "50825c509034440cc991efe90bc27b8f56439ef516f0d91bd60f7849bf347ad5"
+  },
+  {
+    "relative_path": "docs/mobile_api_contract_20261219_202148_747715/openapi.json",
+    "size_bytes": 8674,
+    "sha256": "077bbeef36156ea6a26695faa31298e6a911edbcff6900121abded6c4aa34a70"
+  },
+  {
+    "relative_path": "docs/mobile_api_developer_package_20261219_202148_747715.zip",
+    "size_bytes": 13166,
+    "sha256": "fda9987d513edd8351f9438bf0573c88c2f386ff7274dbbea672db097ac35ef7"
+  },
+  {
+    "relative_path": "examples/real_prediction_example_20261219_201358_504224.json",
+    "size_bytes": 598,
+    "sha256": "c6c2eeb3518e25b9221fbbf0cf9dac5ab341bb9b7ba0688fec38b893bece652e"
+  },
+  {
+    "relative_path": "models/yolov8n_best_final.pt",
+    "size_bytes": 6529760,
+    "sha256": "7410a91213a17846629340b7d20924459d7442f8c0e52d1531722073985d8614"
+  },
+  {
+    "relative_path": "reports/api_tests_11_3_4_20261219_201619_937892/api_development_report.json",
+    "size_bytes": 2774,
+    "sha256": "baff3306534bfbc0ebddc6159e6e71658027782132040e01595a5cf638465cae"
+  },
+  {
+    "relative_path": "reports/api_tests_11_3_4_20261219_201619_937892/error_test_results.json",
+    "size_bytes": 2397,
+    "sha256": "4759ddb894c0b8fc2821c6231281db04d23f649b863cacc51060157e54962212"
+  },
+  {
+    "relative_path": "reports/api_tests_11_3_4_20261219_201619_937892/file_manifest.json",
+    "size_bytes": 1122,
+    "sha256": "f5b34c3108893434b2c86a414a386ae80e02dbda42238efc652a7c630922b7cb"
+  },
+  {
+    "relative_path": "reports/api_tests_11_3_4_20261219_201619_937892/health_response.json",
+    "size_bytes": 187,
+    "sha256": "fe8df3b97162cc821fe2b0f56450a98710955aab6e45214ed572b128316911f1"
+  },
+  {
+    "relative_path": "reports/api_tests_11_3_4_20261219_201619_937892/negative_prediction.json",
+    "size_bytes": 298,
+    "sha256": "df2876e7d6722bdbe0c3db966bbadcc7bd6db0d1ab40015ccad28afa2192b5a2"
+  },
+  {
+    "relative_path": "reports/api_tests_11_3_4_20261219_201619_937892/openapi.json",
+    "size_bytes": 8674,
+    "sha256": "077bbeef36156ea6a26695faa31298e6a911edbcff6900121abded6c4aa34a70"
+  },
+  {
+    "relative_path": "reports/api_tests_11_3_4_20261219_201619_937892/real_prediction.json",
+    "size_bytes": 601,
+    "sha256": "f9a72f961d8a2c4e47a1949b1c1ed4bb7e2d8ae004013a5573bcc19f4fef426e"
+  },
+  {
+    "relative_path": "reports/api_tests_11_3_4_20261219_201619_937892/synthetic_prediction.json",
+    "size_bytes": 299,
+    "sha256": "0a621eb636ea66505679569ed0ab8e08d4ba8daa52739d53d2b3bdfff4c63874"
+  },
+  {
+    "relative_path": "reports/automated_api_tests_11_5_20261219_201745_870151/automated_api_test_report.json",
+    "size_bytes": 5534,
+    "sha256": "b05a94bd84c45e4b8b89efa67a5f170d11fb73c10bee842f1ca2ae2de31a7cbb"
+  },
+  {
+    "relative_path": "reports/automated_api_tests_11_5_20261219_201745_870151/automated_test_summary.csv",
+    "size_bytes": 1175,
+    "sha256": "fee2e47b696c69a5b7a1d7da47c95490b81044b891b80724549c0f2286671ba6"
+  },
+  {
+    "relative_path": "reports/automated_api_tests_11_5_20261219_201745_870151/file_manifest.json",
+    "size_bytes": 650,
+    "sha256": "55a6c47e19b187579a8dce25c3cb1d962515466a1843f754be07539b67e1eab5"
+  },
+  {
+    "relative_path": "reports/automated_api_tests_11_5_20261219_201745_870151/pytest_console.txt",
+    "size_bytes": 3165,
+    "sha256": "8f004a4faf9c32cff6f565e8d403d6a530139f1850d68c7bfd6e932bbffcb29c"
+  },
+  {
+    "relative_path": "reports/automated_api_tests_11_5_20261219_201745_870151/pytest_results.xml",
+    "size_bytes": 2912,
+    "sha256": "5c96447011b9a5677399ba2f8ca29ccb1e7ba4f960fbfbc40022f8e9b0122811"
+  },
+  {
+    "relative_path": "reports/backend_hazirlik_raporu_20261219_201216_133927.json",
+    "size_bytes": 2488,
+    "sha256": "578a6a3464fe97ae1e192da79c30b165d899dbd37a73ec14676011eb71743516"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/backend_prediction_gallery.png",
+    "size_bytes": 3456597,
+    "sha256": "ebd88083ad958fc5fed378ef08991ab18b2303bed57d4d0c9de51b7bb9e4cf3e"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/file_manifest.json",
+    "size_bytes": 2647,
+    "sha256": "a8f1036f9c6ab618b63f701c3fc4c0c71a67732736fdd1c741e505134f16a8a5"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/json/China_Drone_000970.json",
+    "size_bytes": 598,
+    "sha256": "c6c2eeb3518e25b9221fbbf0cf9dac5ab341bb9b7ba0688fec38b893bece652e"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/json/China_Drone_001004.json",
+    "size_bytes": 1219,
+    "sha256": "94ec15efe58f3bc82bd5955cd60d67b240cdf0e482eee715bc568b2e4fc80ae5"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/json/Czech_002365.json",
+    "size_bytes": 599,
+    "sha256": "cd63e3d67567f1a55eceb6ff91c21ea222ed69737f57bc2d0bb67e5038a67f03"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/json/Czech_002856.json",
+    "size_bytes": 298,
+    "sha256": "25313a8982a16afb55d789e19f45faab6b7aa14b65a3aa67d1ae4213944b19ed"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/json/India_002821.json",
+    "size_bytes": 601,
+    "sha256": "51e682370ffe412643ccd7413879939af7bc3eb406918cf7970312c39081d393"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/json/Japan_000571.json",
+    "size_bytes": 298,
+    "sha256": "67c103e9a663fa85f4fbfc6b5dc3c422c54e1db69b77e03f2de38c56629aa92f"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/prediction_module_report.json",
+    "size_bytes": 6114,
+    "sha256": "2f88ce5aafd6296a40aee7cbe11aff900deb427c93f3d285133bf7f0e7769372"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/prediction_test_summary.csv",
+    "size_bytes": 611,
+    "sha256": "bdb1ed6f8241835d937b9b8dd190e0ef60d33f90d769b7113bde7864c2a1a84b"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/synthetic_image_result.json",
+    "size_bytes": 299,
+    "sha256": "aad05669493309ba1f9dbdc968541ec04b60f42e27396102a330bda34b871771"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/visuals/China_Drone_000970.png",
+    "size_bytes": 279981,
+    "sha256": "7ef97269fe80e67c764c03c752e22b3570985dd9db1622bc3b63b41d31ce7ef1"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/visuals/China_Drone_001004.png",
+    "size_bytes": 274408,
+    "sha256": "ad9c747f237819eb97540bc3a776814a37c67047b781dedad98ca5740e44e8ba"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/visuals/Czech_002365.png",
+    "size_bytes": 417112,
+    "sha256": "85e27534dbf8efef27eed6fd6f258604f33034a53530a69e66457b888bcbad62"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/visuals/Czech_002856.png",
+    "size_bytes": 432436,
+    "sha256": "58262709b441c2876e61a7ee2746bdc102354b112ced9017730c319dbdc5be36"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/visuals/India_002821.png",
+    "size_bytes": 430395,
+    "sha256": "6f6fe1b0f4943fd8b59e01304895b9aa59a99242151c794139f36b1d68a30fa2"
+  },
+  {
+    "relative_path": "reports/prediction_tests_11_2_20261219_201358_504224/visuals/Japan_000571.png",
+    "size_bytes": 519224,
+    "sha256": "6ae8df7c217e973dc31de18188c4b19b41d2e21e548db1d00df7613b202b4c89"
+  },
+  {
+    "relative_path": "requirements.txt",
+    "size_bytes": 222,
+    "sha256": "f628eb63e8b08047353e518c3863828542d459beb6d9e109dbb79f2d56596939"
+  },
+  {
+    "relative_path": "test_images/China_Drone_000970.jpg",
+    "size_bytes": 62621,
+    "sha256": "78e949fa320712ef1de16a57374b16835d7019927770ccc486957eb05b2496e2"
+  },
+  {
+    "relative_path": "test_images/China_Drone_001004.jpg",
+    "size_bytes": 60000,
+    "sha256": "68ce8fdc2b6f85106f7cdd61047641632f8bb4f25496bbd3aeb7343a57bcfc3b"
+  },
+  {
+    "relative_path": "test_images/Czech_002365.jpg",
+    "size_bytes": 58856,
+    "sha256": "6724c8556cc0ce691aa9c3701bb06edcd08dc8c776c42238d632955f494e08d0"
+  },
+  {
+    "relative_path": "test_images/Czech_002856.jpg",
+    "size_bytes": 61659,
+    "sha256": "4a3f5bcf64d53d45c4a0c9e9896685932c6b1e3e9f0f967b9d48ea06becd06df"
+  },
+  {
+    "relative_path": "test_images/India_002821.jpg",
+    "size_bytes": 72077,
+    "sha256": "773fa51a64369ea7f670edee46a80e8a9100b73651a30a394b37fb21a77588e6"
+  },
+  {
+    "relative_path": "test_images/Japan_000571.jpg",
+    "size_bytes": 75453,
+    "sha256": "842a2671f036fdfd0ad0f79d7f723072886d76443061669e89a8c17a327fd56f"
+  },
+  {
+    "relative_path": "tests/test_api.py",
+    "size_bytes": 10687,
+    "sha256": "8e0e6741766545692bd86d4b5d0d6af9db2c35008f990820f4b7f5bd641a2cfa"
+  }
+]

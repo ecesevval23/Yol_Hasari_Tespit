@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: yol-hasari-tespit-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: USE_ONNX
+        value: "1"
+      - key: ORT_THREADS
+        value: "2"

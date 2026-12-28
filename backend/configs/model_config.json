@@ -1,0 +1,39 @@
+{
+  "model_name": "YOLOv8n",
+  "model_version": "1.0.0",
+  "model_path": "models/yolov8n_best_final.pt",
+  "model_sha256": "7410a91213a17846629340b7d20924459d7442f8c0e52d1531722073985d8614",
+  "task": "detect",
+  "image_size": 640,
+  "default_device": "cpu",
+  "confidence_threshold": 0.25,
+  "confidence_threshold_status": "provisional",
+  "nms_iou_threshold": 0.7,
+  "max_detections": 300,
+  "bbox_format": "xyxy",
+  "bbox_coordinate_system": "original_image_pixels",
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "D00",
+      "damage_name": "Boyuna çatlak"
+    },
+    {
+      "class_id": 1,
+      "class_name": "D10",
+      "damage_name": "Enine çatlak"
+    },
+    {
+      "class_id": 2,
+      "class_name": "D20",
+      "damage_name": "Timsah sırtı çatlak"
+    },
+    {
+      "class_id": 3,
+      "class_name": "D40",
+      "damage_name": "Çukur"
+    }
+  ],
+  "training_epochs": 50,
+  "test_evaluation_completed": true
+}

@@ -1,0 +1,176 @@
+{
+  "status": "Completed",
+  "stage": "11.2",
+  "model": "YOLOv8n",
+  "model_sha256": "7410a91213a17846629340b7d20924459d7442f8c0e52d1531722073985d8614",
+  "detector_sha256": "8eb49f00e7bbb94aa028901cdc84439a73fc45b595bd8f1d36fa6acfce56d3d1",
+  "device": "cpu",
+  "gpu_required": false,
+  "model_load_count": 1,
+  "model_load_seconds": 0.14688827500003754,
+  "real_test_images": 6,
+  "test_image_records": [
+    {
+      "image_id": "China_Drone_000970",
+      "path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backend/test_images/China_Drone_000970.jpg",
+      "selection_reason": "D00",
+      "reference_objects": 2,
+      "sha256": "78e949fa320712ef1de16a57374b16835d7019927770ccc486957eb05b2496e2"
+    },
+    {
+      "image_id": "China_Drone_001004",
+      "path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backend/test_images/China_Drone_001004.jpg",
+      "selection_reason": "D10",
+      "reference_objects": 3,
+      "sha256": "68ce8fdc2b6f85106f7cdd61047641632f8bb4f25496bbd3aeb7343a57bcfc3b"
+    },
+    {
+      "image_id": "India_002821",
+      "path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backend/test_images/India_002821.jpg",
+      "selection_reason": "D20",
+      "reference_objects": 2,
+      "sha256": "773fa51a64369ea7f670edee46a80e8a9100b73651a30a394b37fb21a77588e6"
+    },
+    {
+      "image_id": "Czech_002365",
+      "path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backend/test_images/Czech_002365.jpg",
+      "selection_reason": "D40",
+      "reference_objects": 1,
+      "sha256": "6724c8556cc0ce691aa9c3701bb06edcd08dc8c776c42238d632955f494e08d0"
+    },
+    {
+      "image_id": "Czech_002856",
+      "path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backend/test_images/Czech_002856.jpg",
+      "selection_reason": "negative_reference",
+      "reference_objects": 0,
+      "sha256": "4a3f5bcf64d53d45c4a0c9e9896685932c6b1e3e9f0f967b9d48ea06becd06df"
+    },
+    {
+      "image_id": "Japan_000571",
+      "path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backend/test_images/Japan_000571.jpg",
+      "selection_reason": "negative_reference",
+      "reference_objects": 0,
+      "sha256": "842a2671f036fdfd0ad0f79d7f723072886d76443061669e89a8c17a327fd56f"
+    }
+  ],
+  "prediction_summary": [
+    {
+      "image_id": "China_Drone_000970",
+      "selection_reason": "D00",
+      "reference_objects": 2,
+      "predicted_objects": 1,
+      "width": 512,
+      "height": 512,
+      "inference_time_ms": 14827.255,
+      "json_file": "China_Drone_000970.json",
+      "visual_file": "China_Drone_000970.png"
+    },
+    {
+      "image_id": "China_Drone_001004",
+      "selection_reason": "D10",
+      "reference_objects": 3,
+      "predicted_objects": 3,
+      "width": 512,
+      "height": 512,
+      "inference_time_ms": 209.271,
+      "json_file": "China_Drone_001004.json",
+      "visual_file": "China_Drone_001004.png"
+    },
+    {
+      "image_id": "India_002821",
+      "selection_reason": "D20",
+      "reference_objects": 2,
+      "predicted_objects": 1,
+      "width": 720,
+      "height": 720,
+      "inference_time_ms": 205.595,
+      "json_file": "India_002821.json",
+      "visual_file": "India_002821.png"
+    },
+    {
+      "image_id": "Czech_002365",
+      "selection_reason": "D40",
+      "reference_objects": 1,
+      "predicted_objects": 1,
+      "width": 600,
+      "height": 600,
+      "inference_time_ms": 218.2,
+      "json_file": "Czech_002365.json",
+      "visual_file": "Czech_002365.png"
+    },
+    {
+      "image_id": "Czech_002856",
+      "selection_reason": "negative_reference",
+      "reference_objects": 0,
+      "predicted_objects": 0,
+      "width": 600,
+      "height": 600,
+      "inference_time_ms": 194.15,
+      "json_file": "Czech_002856.json",
+      "visual_file": "Czech_002856.png"
+    },
+    {
+      "image_id": "Japan_000571",
+      "selection_reason": "negative_reference",
+      "reference_objects": 0,
+      "predicted_objects": 0,
+      "width": 600,
+      "height": 600,
+      "inference_time_ms": 200.51,
+      "json_file": "Japan_000571.json",
+      "visual_file": "Japan_000571.png"
+    }
+  ],
+  "mean_prediction_time_ms": 2642.496833333333,
+  "median_prediction_time_ms": 207.433,
+  "confidence_threshold": 0.25,
+  "confidence_threshold_status": "provisional",
+  "nms_iou_threshold": 0.7,
+  "synthetic_image_prediction_count": 0,
+  "training_restarted": false,
+  "new_model_inference_performed": true,
+  "model_weights_changed": false,
+  "scientific_test_metrics_updated": false,
+  "production_api_ready": false,
+  "notes": [
+    "Functional backend tests only.",
+    "CPU timings are not mobile device timings.",
+    "The confidence threshold is provisional.",
+    "Full upload validation is planned for stage 11.4."
+  ],
+  "checks": {
+    "Bolum_11_1_tamamlandi": true,
+    "Bolum_11_1_yedegi_SHA256_gecerli": true,
+    "Model_kopyalari_SHA256_gecerli": true,
+    "Model_ayarlari_gecerli": true,
+    "Drive_depolama_yeterli": true,
+    "Detector_Python_soz_dizimi_gecerli": true,
+    "Detector_modulu_olusturuldu": true,
+    "Model_baslangicta_yuklu_degil": true,
+    "Model_basariyla_yuklendi": true,
+    "Model_siniflari_gecerli": true,
+    "Model_CPU_uzerinde": true,
+    "Model_tekrar_yuklenmiyor": true,
+    "Referans_yedegi_SHA256_gecerli": true,
+    "Test_referansi_gecerli": true,
+    "41_orijinal_goruntu_bulundu": true,
+    "Alti_test_goruntusu_secildi": true,
+    "Test_goruntu_kopyalari_SHA256_gecerli": true,
+    "Alti_gercek_model_cikarimi_tamamlandi": true,
+    "Tahmin_siniflari_ve_guven_skorlari_gecerli": true,
+    "Bounding_box_koordinatlari_gecerli": true,
+    "JSON_yanitlari_gecerli": true,
+    "Gorsel_tahmin_dosyalari_gecerli": true,
+    "Tum_tahminlerde_tek_model_kullanildi": true,
+    "Duz_goruntu_yaniti_gecerli": true,
+    "Bos_goruntu_verisi_reddedildi": true,
+    "Gecersiz_goruntu_verisi_reddedildi": true,
+    "Model_yukleme_sayisi_bir": true,
+    "Tahmin_galerisi_olusturuldu": true,
+    "Orijinal_model_degismedi": true,
+    "Backend_model_degismedi": true,
+    "Bolum_11_1_yedegi_korundu": true,
+    "Referans_yedegi_korundu": true
+  },
+  "created_at_utc": "2026-12-19T20:14:22.892089+00:00"
+}

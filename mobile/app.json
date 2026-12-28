@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Yol Hasarı Tespit",
+    "slug": "yol-hasari-tespit",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.firat.yolhasaritespit",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Yol yüzeyi fotoğrafı çekmek için kamera izni gereklidir.",
+        "NSPhotoLibraryUsageDescription": "Galeriden yol fotoğrafı seçmek için fotoğraf erişim izni gereklidir.",
+        "NSLocationWhenInUseUsageDescription": "Tespit edilen yol hasarlarını GPS konumu ile kaydetmek için konum izni gereklidir.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.firat.yolhasaritespit",
+      "adaptiveIcon": {
+        "backgroundColor": "#1E3A8A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "usesCleartextTraffic": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Galeriden yol fotoğrafı seçmek için izin gereklidir.",
+          "cameraPermission": "Yol yüzeyi fotoğrafı çekmek için kamera izni gereklidir."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Hasar kayıtlarına GPS koordinatı eklemek için konum izni gereklidir."
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

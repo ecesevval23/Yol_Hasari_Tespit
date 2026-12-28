@@ -1,0 +1,134 @@
+{
+  "contract_version": "1.0.0",
+  "api_version": "1.0.0",
+  "model_version": "1.0.0",
+  "model": "YOLOv8n",
+  "model_sha256": "7410a91213a17846629340b7d20924459d7442f8c0e52d1531722073985d8614",
+  "deployment": {
+    "status": "local_prototype",
+    "public_url_available": false,
+    "base_url": null,
+    "local_example_url": "http://127.0.0.1:8000",
+    "mobile_base_url_configurable": true,
+    "authentication_implemented": false,
+    "production_ready": false
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/",
+      "purpose": "API bilgileri"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "purpose": "Sunucu ve model kontrolü"
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "purpose": "Hasar sınıfları"
+    },
+    {
+      "method": "POST",
+      "path": "/predict",
+      "purpose": "Görüntü analizi",
+      "content_type": "multipart/form-data",
+      "file_field": "file",
+      "success_status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/docs",
+      "purpose": "Swagger UI"
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "purpose": "OpenAPI şeması"
+    }
+  ],
+  "image_constraints": {
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "mime_types": [
+      "image/jpeg",
+      "image/png"
+    ],
+    "max_upload_bytes": 10485760,
+    "min_image_side": 32,
+    "max_image_side": 8192,
+    "max_image_pixels": 25000000,
+    "animated_images_allowed": false,
+    "exif_orientation_corrected": true,
+    "uploaded_images_permanently_saved": false
+  },
+  "prediction": {
+    "confidence_threshold": 0.25,
+    "confidence_threshold_status": "prototype_default",
+    "confidence_threshold_configurable_by_client": false,
+    "confidence_range": [
+      0,
+      1
+    ],
+    "bbox_format": "xyxy",
+    "coordinate_unit": "pixel",
+    "coordinate_origin": "top_left",
+    "coordinate_reference": "EXIF-corrected original image",
+    "empty_detection_is_success": true,
+    "classes": [
+      {
+        "class_id": 0,
+        "class_name": "D00",
+        "damage_name": "Boyuna çatlak"
+      },
+      {
+        "class_id": 1,
+        "class_name": "D10",
+        "damage_name": "Enine çatlak"
+      },
+      {
+        "class_id": 2,
+        "class_name": "D20",
+        "damage_name": "Timsah sırtı çatlak"
+      },
+      {
+        "class_id": 3,
+        "class_name": "D40",
+        "damage_name": "Çukur"
+      }
+    ]
+  },
+  "mobile_client_recommendations": {
+    "suggested_timeout_seconds": 30,
+    "show_loading_indicator": true,
+    "handle_network_errors": true,
+    "allow_user_retry": true,
+    "prevent_duplicate_submission": true,
+    "normalize_image_orientation": true,
+    "user_confirmation_required_for_record": true,
+    "gps_handled_by_mobile": true,
+    "timestamp_handled_by_mobile": true,
+    "local_storage_handled_by_mobile": true
+  },
+  "error_status_codes": {
+    "400": "Boş veya geçersiz görüntü",
+    "404": "Bilinmeyen API adresi",
+    "405": "Desteklenmeyen HTTP metodu",
+    "413": "Dosya boyutu sınırı aşıldı",
+    "415": "Desteklenmeyen görüntü formatı",
+    "422": "Geçersiz istek veya görüntü boyutu",
+    "500": "Sunucu iç hatası",
+    "503": "Model henüz hazır değil"
+  },
+  "limitations": [
+    "Research prototype",
+    "Public deployment not completed",
+    "Mobile integration not completed",
+    "Production load testing not completed",
+    "Authentication and HTTPS not configured",
+    "Prediction confidence is not guaranteed correctness"
+  ]
+}

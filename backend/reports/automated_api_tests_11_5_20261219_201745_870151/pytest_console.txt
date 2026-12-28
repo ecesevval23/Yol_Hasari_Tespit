@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /content/drive/MyDrive/Yol_Hasari_Projesi/backend
+plugins: langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0
+collecting ... collected 33 items
+
+tests/test_api.py::test_root PASSED                                      [  3%]
+tests/test_api.py::test_health PASSED                                    [  6%]
+tests/test_api.py::test_classes PASSED                                   [  9%]
+tests/test_api.py::test_docs PASSED                                      [ 12%]
+tests/test_api.py::test_openapi PASSED                                   [ 15%]
+tests/test_api.py::test_real_image[China_Drone_000970] PASSED            [ 18%]
+tests/test_api.py::test_real_image[China_Drone_001004] PASSED            [ 21%]
+tests/test_api.py::test_real_image[Czech_002365] PASSED                  [ 24%]
+tests/test_api.py::test_real_image[Czech_002856] PASSED                  [ 27%]
+tests/test_api.py::test_real_image[India_002821] PASSED                  [ 30%]
+tests/test_api.py::test_real_image[Japan_000571] PASSED                  [ 33%]
+tests/test_api.py::test_valid_png PASSED                                 [ 36%]
+tests/test_api.py::test_valid_jpeg PASSED                                [ 39%]
+tests/test_api.py::test_empty_file PASSED                                [ 42%]
+tests/test_api.py::test_invalid_image PASSED                             [ 45%]
+tests/test_api.py::test_invalid_mime PASSED                              [ 48%]
+tests/test_api.py::test_invalid_extension PASSED                         [ 51%]
+tests/test_api.py::test_format_mismatch PASSED                           [ 54%]
+tests/test_api.py::test_small_image PASSED                               [ 57%]
+tests/test_api.py::test_large_side PASSED                                [ 60%]
+tests/test_api.py::test_large_file PASSED                                [ 63%]
+tests/test_api.py::test_missing_file PASSED                              [ 66%]
+tests/test_api.py::test_wrong_field_name PASSED                          [ 69%]
+tests/test_api.py::test_unknown_endpoint PASSED                          [ 72%]
+tests/test_api.py::test_wrong_http_method PASSED                         [ 75%]
+tests/test_api.py::test_pixel_limit PASSED                               [ 78%]
+tests/test_api.py::test_animated_png PASSED                              [ 81%]
+tests/test_api.py::test_exif_orientation PASSED                          [ 84%]
+tests/test_api.py::test_minimum_valid_dimensions PASSED                  [ 87%]
+tests/test_api.py::test_repeated_prediction PASSED                       [ 90%]
+tests/test_api.py::test_concurrent_requests PASSED                       [ 93%]
+tests/test_api.py::test_recovery_after_invalid_request PASSED            [ 96%]
+tests/test_api.py::test_empty_detection_response PASSED                  [100%]
+
+- generated xml file: /content/automated_api_tests_11_5_20261219_201745_870151/pytest_results.xml -
+============================= 33 passed in 15.93s ==============================
+
+STDERR:

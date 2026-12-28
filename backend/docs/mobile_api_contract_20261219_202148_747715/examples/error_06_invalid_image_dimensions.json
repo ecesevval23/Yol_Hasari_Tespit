@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "INVALID_IMAGE_DIMENSIONS",
+    "message": "Görüntü boyutları izin verilen sınırların dışında."
+  }
+}

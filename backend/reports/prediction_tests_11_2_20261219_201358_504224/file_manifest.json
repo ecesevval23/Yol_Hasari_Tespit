@@ -1,0 +1,82 @@
+[
+  {
+    "relative_path": "backend_prediction_gallery.png",
+    "sha256": "ebd88083ad958fc5fed378ef08991ab18b2303bed57d4d0c9de51b7bb9e4cf3e",
+    "size_bytes": 3456597
+  },
+  {
+    "relative_path": "json/China_Drone_000970.json",
+    "sha256": "c6c2eeb3518e25b9221fbbf0cf9dac5ab341bb9b7ba0688fec38b893bece652e",
+    "size_bytes": 598
+  },
+  {
+    "relative_path": "json/China_Drone_001004.json",
+    "sha256": "94ec15efe58f3bc82bd5955cd60d67b240cdf0e482eee715bc568b2e4fc80ae5",
+    "size_bytes": 1219
+  },
+  {
+    "relative_path": "json/Czech_002365.json",
+    "sha256": "cd63e3d67567f1a55eceb6ff91c21ea222ed69737f57bc2d0bb67e5038a67f03",
+    "size_bytes": 599
+  },
+  {
+    "relative_path": "json/Czech_002856.json",
+    "sha256": "25313a8982a16afb55d789e19f45faab6b7aa14b65a3aa67d1ae4213944b19ed",
+    "size_bytes": 298
+  },
+  {
+    "relative_path": "json/India_002821.json",
+    "sha256": "51e682370ffe412643ccd7413879939af7bc3eb406918cf7970312c39081d393",
+    "size_bytes": 601
+  },
+  {
+    "relative_path": "json/Japan_000571.json",
+    "sha256": "67c103e9a663fa85f4fbfc6b5dc3c422c54e1db69b77e03f2de38c56629aa92f",
+    "size_bytes": 298
+  },
+  {
+    "relative_path": "prediction_module_report.json",
+    "sha256": "2f88ce5aafd6296a40aee7cbe11aff900deb427c93f3d285133bf7f0e7769372",
+    "size_bytes": 6114
+  },
+  {
+    "relative_path": "prediction_test_summary.csv",
+    "sha256": "bdb1ed6f8241835d937b9b8dd190e0ef60d33f90d769b7113bde7864c2a1a84b",
+    "size_bytes": 611
+  },
+  {
+    "relative_path": "synthetic_image_result.json",
+    "sha256": "aad05669493309ba1f9dbdc968541ec04b60f42e27396102a330bda34b871771",
+    "size_bytes": 299
+  },
+  {
+    "relative_path": "visuals/China_Drone_000970.png",
+    "sha256": "7ef97269fe80e67c764c03c752e22b3570985dd9db1622bc3b63b41d31ce7ef1",
+    "size_bytes": 279981
+  },
+  {
+    "relative_path": "visuals/China_Drone_001004.png",
+    "sha256": "ad9c747f237819eb97540bc3a776814a37c67047b781dedad98ca5740e44e8ba",
+    "size_bytes": 274408
+  },
+  {
+    "relative_path": "visuals/Czech_002365.png",
+    "sha256": "85e27534dbf8efef27eed6fd6f258604f33034a53530a69e66457b888bcbad62",
+    "size_bytes": 417112
+  },
+  {
+    "relative_path": "visuals/Czech_002856.png",
+    "sha256": "58262709b441c2876e61a7ee2746bdc102354b112ced9017730c319dbdc5be36",
+    "size_bytes": 432436
+  },
+  {
+    "relative_path": "visuals/India_002821.png",
+    "sha256": "6f6fe1b0f4943fd8b59e01304895b9aa59a99242151c794139f36b1d68a30fa2",
+    "size_bytes": 430395
+  },
+  {
+    "relative_path": "visuals/Japan_000571.png",
+    "sha256": "6ae8df7c217e973dc31de18188c4b19b41d2e21e548db1d00df7613b202b4c89",
+    "size_bytes": 519224
+  }
+]

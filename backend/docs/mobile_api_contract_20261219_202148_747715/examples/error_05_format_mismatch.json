@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "FORMAT_MISMATCH",
+    "message": "Dosya formatı, uzantısı veya MIME türü uyuşmuyor."
+  }
+}

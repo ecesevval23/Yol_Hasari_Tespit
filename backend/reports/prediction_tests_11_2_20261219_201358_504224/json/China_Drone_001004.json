@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "model": "YOLOv8n",
+  "model_version": "1.0.0",
+  "image_width": 512,
+  "image_height": 512,
+  "damage_count": 3,
+  "confidence_threshold": 0.25,
+  "bbox_format": "xyxy",
+  "bbox_coordinate_system": "original_image_pixels",
+  "inference_time_ms": 209.271,
+  "detections": [
+    {
+      "class_id": 0,
+      "class_name": "D00",
+      "damage_name": "Boyuna çatlak",
+      "confidence": 0.6069426536560059,
+      "bbox": {
+        "x_min": 2.439624071121216,
+        "y_min": 251.050537109375,
+        "x_max": 42.73344802856445,
+        "y_max": 438.4064025878906
+      }
+    },
+    {
+      "class_id": 1,
+      "class_name": "D10",
+      "damage_name": "Enine çatlak",
+      "confidence": 0.44932323694229126,
+      "bbox": {
+        "x_min": 23.023853302001953,
+        "y_min": 403.6278381347656,
+        "x_max": 344.5528869628906,
+        "y_max": 463.0938415527344
+      }
+    },
+    {
+      "class_id": 1,
+      "class_name": "D10",
+      "damage_name": "Enine çatlak",
+      "confidence": 0.27480462193489075,
+      "bbox": {
+        "x_min": 118.339599609375,
+        "y_min": 406.094970703125,
+        "x_max": 343.7957458496094,
+        "y_max": 453.951416015625
+      }
+    }
+  ]
+}

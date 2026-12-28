@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "EMPTY_FILE",
+    "message": "Görüntü dosyası boş."
+  }
+}

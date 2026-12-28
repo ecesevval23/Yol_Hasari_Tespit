@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "status": "ok",
+  "model_loaded": true,
+  "model": "YOLOv8n",
+  "model_version": "1.0.0",
+  "device": "cpu",
+  "model_load_count": 1,
+  "startup_time_ms": 486.583
+}

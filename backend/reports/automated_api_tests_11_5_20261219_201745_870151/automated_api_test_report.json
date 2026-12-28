@@ -1,0 +1,221 @@
+{
+  "status": "Completed",
+  "stage": "11.5",
+  "framework": "pytest",
+  "api_version": "1.0.0",
+  "model": "YOLOv8n",
+  "model_sha256": "7410a91213a17846629340b7d20924459d7442f8c0e52d1531722073985d8614",
+  "test_file_sha256": "8e0e6741766545692bd86d4b5d0d6af9db2c35008f990820f4b7f5bd641a2cfa",
+  "device": "cpu",
+  "total_tests": 33,
+  "passed_tests": 33,
+  "failed_tests": 0,
+  "error_tests": 0,
+  "skipped_tests": 0,
+  "pass_rate_percent": 100.0,
+  "test_duration_seconds": 23.468098529000144,
+  "test_results": [
+    {
+      "test_name": "test_root",
+      "status": "Passed",
+      "duration_seconds": 4.071
+    },
+    {
+      "test_name": "test_health",
+      "status": "Passed",
+      "duration_seconds": 0.006
+    },
+    {
+      "test_name": "test_classes",
+      "status": "Passed",
+      "duration_seconds": 0.006
+    },
+    {
+      "test_name": "test_docs",
+      "status": "Passed",
+      "duration_seconds": 0.005
+    },
+    {
+      "test_name": "test_openapi",
+      "status": "Passed",
+      "duration_seconds": 0.032
+    },
+    {
+      "test_name": "test_real_image[China_Drone_000970]",
+      "status": "Passed",
+      "duration_seconds": 0.233
+    },
+    {
+      "test_name": "test_real_image[China_Drone_001004]",
+      "status": "Passed",
+      "duration_seconds": 0.232
+    },
+    {
+      "test_name": "test_real_image[Czech_002365]",
+      "status": "Passed",
+      "duration_seconds": 0.291
+    },
+    {
+      "test_name": "test_real_image[Czech_002856]",
+      "status": "Passed",
+      "duration_seconds": 0.226
+    },
+    {
+      "test_name": "test_real_image[India_002821]",
+      "status": "Passed",
+      "duration_seconds": 0.24
+    },
+    {
+      "test_name": "test_real_image[Japan_000571]",
+      "status": "Passed",
+      "duration_seconds": 0.24
+    },
+    {
+      "test_name": "test_valid_png",
+      "status": "Passed",
+      "duration_seconds": 0.297
+    },
+    {
+      "test_name": "test_valid_jpeg",
+      "status": "Passed",
+      "duration_seconds": 0.214
+    },
+    {
+      "test_name": "test_empty_file",
+      "status": "Passed",
+      "duration_seconds": 0.007
+    },
+    {
+      "test_name": "test_invalid_image",
+      "status": "Passed",
+      "duration_seconds": 0.024
+    },
+    {
+      "test_name": "test_invalid_mime",
+      "status": "Passed",
+      "duration_seconds": 0.024
+    },
+    {
+      "test_name": "test_invalid_extension",
+      "status": "Passed",
+      "duration_seconds": 0.022
+    },
+    {
+      "test_name": "test_format_mismatch",
+      "status": "Passed",
+      "duration_seconds": 0.022
+    },
+    {
+      "test_name": "test_small_image",
+      "status": "Passed",
+      "duration_seconds": 0.006
+    },
+    {
+      "test_name": "test_large_side",
+      "status": "Passed",
+      "duration_seconds": 0.014
+    },
+    {
+      "test_name": "test_large_file",
+      "status": "Passed",
+      "duration_seconds": 0.06
+    },
+    {
+      "test_name": "test_missing_file",
+      "status": "Passed",
+      "duration_seconds": 0.005
+    },
+    {
+      "test_name": "test_wrong_field_name",
+      "status": "Passed",
+      "duration_seconds": 0.022
+    },
+    {
+      "test_name": "test_unknown_endpoint",
+      "status": "Passed",
+      "duration_seconds": 0.005
+    },
+    {
+      "test_name": "test_wrong_http_method",
+      "status": "Passed",
+      "duration_seconds": 0.004
+    },
+    {
+      "test_name": "test_pixel_limit",
+      "status": "Passed",
+      "duration_seconds": 1.064
+    },
+    {
+      "test_name": "test_animated_png",
+      "status": "Passed",
+      "duration_seconds": 0.008
+    },
+    {
+      "test_name": "test_exif_orientation",
+      "status": "Passed",
+      "duration_seconds": 0.176
+    },
+    {
+      "test_name": "test_minimum_valid_dimensions",
+      "status": "Passed",
+      "duration_seconds": 0.226
+    },
+    {
+      "test_name": "test_repeated_prediction",
+      "status": "Passed",
+      "duration_seconds": 0.447
+    },
+    {
+      "test_name": "test_concurrent_requests",
+      "status": "Passed",
+      "duration_seconds": 0.713
+    },
+    {
+      "test_name": "test_recovery_after_invalid_request",
+      "status": "Passed",
+      "duration_seconds": 0.248
+    },
+    {
+      "test_name": "test_empty_detection_response",
+      "status": "Passed",
+      "duration_seconds": 0.236
+    }
+  ],
+  "test_categories": [
+    "Basic endpoints",
+    "Real image predictions",
+    "Invalid request handling",
+    "Image validation",
+    "EXIF orientation",
+    "Animated image rejection",
+    "Repeated prediction consistency",
+    "Concurrent requests",
+    "Recovery after invalid requests"
+  ],
+  "training_restarted": false,
+  "new_model_inference_performed": true,
+  "model_weights_changed": false,
+  "scientific_test_metrics_updated": false,
+  "public_server_started": false,
+  "mobile_integration_completed": false,
+  "production_load_test_completed": false,
+  "checks": {
+    "Bolum_11_3_4_tamamlandi": true,
+    "Onceki_ZIP_SHA256_gecerli": true,
+    "Model_SHA256_gecerli": true,
+    "Onceki_ZIP_CRC_gecerli": true,
+    "Onceki_backend_dosyalari_gecerli": true,
+    "Pytest_dosyasi_hazir": true,
+    "Pytest_cikis_kodu_sifir": true,
+    "JUnit_XML_raporu_hazir": true,
+    "Tum_testler_calistirildi": true,
+    "Tum_testler_basarili": true,
+    "Basarisiz_test_yok": true,
+    "Atlanan_test_yok": true,
+    "Orijinal_model_degismedi": true,
+    "Backend_model_degismedi": true,
+    "Onceki_backend_dosyalari_korundu": true,
+    "Onceki_ZIP_yedegi_korundu": true
+  },
+  "created_at_utc": "2026-12-19T20:18:10.493131+00:00"
+}

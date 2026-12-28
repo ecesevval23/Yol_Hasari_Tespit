@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "model": "YOLOv8n",
+  "model_version": "1.0.0",
+  "image_width": 512,
+  "image_height": 512,
+  "damage_count": 1,
+  "confidence_threshold": 0.25,
+  "bbox_format": "xyxy",
+  "bbox_coordinate_system": "original_image_pixels",
+  "inference_time_ms": 14827.255,
+  "detections": [
+    {
+      "class_id": 0,
+      "class_name": "D00",
+      "damage_name": "Boyuna çatlak",
+      "confidence": 0.2619582414627075,
+      "bbox": {
+        "x_min": 95.45928955078125,
+        "y_min": 0.0,
+        "x_max": 131.05682373046875,
+        "y_max": 145.34292602539062
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "status": "Completed",
+  "section": 11,
+  "project": "Derin Öğrenme Tabanlı Mobil Yol Hasarı Tespit ve Konumlandırma Sistemi",
+  "backend_framework": "FastAPI",
+  "api_version": "1.0.0",
+  "contract_version": "1.0.0",
+  "model": "YOLOv8n",
+  "model_version": "1.0.0",
+  "model_sha256": "7410a91213a17846629340b7d20924459d7442f8c0e52d1531722073985d8614",
+  "device": "cpu",
+  "gpu_required": false,
+  "confidence_threshold": 0.25,
+  "confidence_threshold_status": "prototype_default",
+  "completed_stages": [
+    "11.1",
+    "11.2",
+    "11.3",
+    "11.4",
+    "11.5",
+    "11.6",
+    "11.7",
+    "11.8"
+  ],
+  "automated_tests": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pass_rate_percent": 100.0,
+    "rerun_in_this_stage": false
+  },
+  "api_endpoints": [
+    "GET /",
+    "GET /health",
+    "GET /classes",
+    "POST /predict",
+    "GET /docs",
+    "GET /openapi.json"
+  ],
+  "image_constraints": {
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "mime_types": [
+      "image/jpeg",
+      "image/png"
+    ],
+    "max_upload_bytes": 10485760,
+    "min_image_side": 32,
+    "max_image_side": 8192,
+    "max_image_pixels": 25000000,
+    "animated_images_allowed": false,
+    "exif_orientation_corrected": true,
+    "uploaded_images_permanently_saved": false
+  },
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "D00",
+      "damage_name": "Boyuna çatlak"
+    },
+    {
+      "class_id": 1,
+      "class_name": "D10",
+      "damage_name": "Enine çatlak"
+    },
+    {
+      "class_id": 2,
+      "class_name": "D20",
+      "damage_name": "Timsah sırtı çatlak"
+    },
+    {
+      "class_id": 3,
+      "class_name": "D40",
+      "damage_name": "Çukur"
+    }
+  ],
+  "backend_file_count": 69,
+  "backend_total_bytes": 12850299,
+  "previous_checkpoints": [
+    {
+      "stage": "11.1",
+      "zip_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_1_backend_preparation_20261219_201216_133927.zip",
+      "zip_sha256": "810597c212df52f61e452180e69c150592cf375a80eae46d0d0be28259412e9d",
+      "verification_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_1_backend_preparation_20261219_201216_133927_verification.json",
+      "verified_files": 5,
+      "checks": 32
+    },
+    {
+      "stage": "11.2",
+      "zip_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_2_prediction_module_20261219_201358_504224.zip",
+      "zip_sha256": "ecd254c842054d87d950853696ce333688ea00278a2fbd91110f90568ae6f53f",
+      "verification_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_2_prediction_module_20261219_201358_504224_verification.json",
+      "verified_files": 29,
+      "checks": 37
+    },
+    {
+      "stage": "11.3-11.4",
+      "zip_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_3_4_rest_api_20261219_201619_937892.zip",
+      "zip_sha256": "aa9d1780c22a760c77f40017fab6a7f92662d793188eab611442ddc72c12422f",
+      "verification_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_3_4_rest_api_20261219_201619_937892_verification.json",
+      "verified_files": 23,
+      "checks": 41
+    },
+    {
+      "stage": "11.5",
+      "zip_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_5_automated_tests_20261219_201745_870151.zip",
+      "zip_sha256": "57267faae905434468e2f93185c73d67ac3255e2f987027e23ecb9fc8f81769b",
+      "verification_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_5_automated_tests_20261219_201745_870151_verification.json",
+      "verified_files": 21,
+      "checks": 21
+    },
+    {
+      "stage": "11.6-11.7",
+      "zip_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_6_7_documentation_20261219_202148_747715.zip",
+      "zip_sha256": "3bf404b12ecf3e3c19a66ffb2660477606c6ea056e23f163a205885c53dc4291",
+      "verification_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backups/checkpoint_11_6_7_documentation_20261219_202148_747715_verification.json",
+      "verified_files": 21,
+      "checks": 33
+    }
+  ],
+  "mobile_package_path": "/content/drive/MyDrive/Yol_Hasari_Projesi/backend/docs/mobile_api_developer_package_20261219_202148_747715.zip",
+  "mobile_package_sha256": "fda9987d513edd8351f9438bf0573c88c2f386ff7274dbbea672db097ac35ef7",
+  "mobile_package_files": 20,
+  "mobile_json_examples": 14,
+  "backend_development_completed": true,
+  "local_api_functional_tests_completed": true,
+  "mobile_contract_ready": true,
+  "api_documentation_ready": true,
+  "ready_for_mobile_integration": true,
+  "public_server_started": false,
+  "mobile_integration_completed": false,
+  "authentication_implemented": false,
+  "https_configured": false,
+  "production_ready": false,
+  "training_restarted": false,
+  "new_model_inference_performed": false,
+  "model_weights_changed": false,
+  "scientific_test_metrics_changed": false,
+  "limitations": [
+    "Research prototype",
+    "No public deployment",
+    "No physical mobile device integration yet",
+    "No production-scale load testing",
+    "Authentication and HTTPS not configured",
+    "Human confirmation required",
+    "Prototype confidence threshold"
+  ],
+  "created_at_utc": "2026-12-19T20:27:31.478691+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "UNSUPPORTED_MEDIA_TYPE",
+    "message": "Yalnızca JPEG ve PNG desteklenmektedir."
+  }
+}

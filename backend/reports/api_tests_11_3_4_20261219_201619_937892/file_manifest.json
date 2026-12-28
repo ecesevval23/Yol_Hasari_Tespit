@@ -1,0 +1,37 @@
+[
+  {
+    "relative_path": "api_development_report.json",
+    "size_bytes": 2774,
+    "sha256": "baff3306534bfbc0ebddc6159e6e71658027782132040e01595a5cf638465cae"
+  },
+  {
+    "relative_path": "error_test_results.json",
+    "size_bytes": 2397,
+    "sha256": "4759ddb894c0b8fc2821c6231281db04d23f649b863cacc51060157e54962212"
+  },
+  {
+    "relative_path": "health_response.json",
+    "size_bytes": 187,
+    "sha256": "fe8df3b97162cc821fe2b0f56450a98710955aab6e45214ed572b128316911f1"
+  },
+  {
+    "relative_path": "negative_prediction.json",
+    "size_bytes": 298,
+    "sha256": "df2876e7d6722bdbe0c3db966bbadcc7bd6db0d1ab40015ccad28afa2192b5a2"
+  },
+  {
+    "relative_path": "openapi.json",
+    "size_bytes": 8674,
+    "sha256": "077bbeef36156ea6a26695faa31298e6a911edbcff6900121abded6c4aa34a70"
+  },
+  {
+    "relative_path": "real_prediction.json",
+    "size_bytes": 601,
+    "sha256": "f9a72f961d8a2c4e47a1949b1c1ed4bb7e2d8ae004013a5573bcc19f4fef426e"
+  },
+  {
+    "relative_path": "synthetic_prediction.json",
+    "size_bytes": 299,
+    "sha256": "0a621eb636ea66505679569ed0ab8e08d4ba8daa52739d53d2b3bdfff4c63874"
+  }
+]

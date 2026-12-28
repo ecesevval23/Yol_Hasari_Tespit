@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "model": "YOLOv8n",
+  "model_version": "1.0.0",
+  "image_width": 640,
+  "image_height": 640,
+  "damage_count": 0,
+  "confidence_threshold": 0.25,
+  "bbox_format": "xyxy",
+  "bbox_coordinate_system": "original_image_pixels",
+  "inference_time_ms": 320.245,
+  "detections": []
+}

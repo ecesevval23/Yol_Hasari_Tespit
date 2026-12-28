@@ -1,0 +1,22 @@
+[
+  {
+    "relative_path": "automated_api_test_report.json",
+    "size_bytes": 5534,
+    "sha256": "b05a94bd84c45e4b8b89efa67a5f170d11fb73c10bee842f1ca2ae2de31a7cbb"
+  },
+  {
+    "relative_path": "automated_test_summary.csv",
+    "size_bytes": 1175,
+    "sha256": "fee2e47b696c69a5b7a1d7da47c95490b81044b891b80724549c0f2286671ba6"
+  },
+  {
+    "relative_path": "pytest_console.txt",
+    "size_bytes": 3165,
+    "sha256": "8f004a4faf9c32cff6f565e8d403d6a530139f1850d68c7bfd6e932bbffcb29c"
+  },
+  {
+    "relative_path": "pytest_results.xml",
+    "size_bytes": 2912,
+    "sha256": "5c96447011b9a5677399ba2f8ca29ccb1e7ba4f960fbfbc40022f8e9b0122811"
+  }
+]

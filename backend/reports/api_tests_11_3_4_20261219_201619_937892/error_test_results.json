@@ -1,0 +1,112 @@
+[
+  {
+    "test": "Bos_dosya",
+    "status_code": 400,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "EMPTY_FILE",
+        "message": "Görüntü dosyası boş."
+      }
+    }
+  },
+  {
+    "test": "Bozuk_goruntu",
+    "status_code": 400,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "INVALID_IMAGE",
+        "message": "Dosya geçerli bir görüntü değil veya bozuk."
+      }
+    }
+  },
+  {
+    "test": "Desteklenmeyen_MIME",
+    "status_code": 415,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "UNSUPPORTED_MEDIA_TYPE",
+        "message": "Yalnızca JPEG ve PNG desteklenmektedir."
+      }
+    }
+  },
+  {
+    "test": "Desteklenmeyen_uzanti",
+    "status_code": 415,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "UNSUPPORTED_EXTENSION",
+        "message": "Dosya uzantısı desteklenmiyor."
+      }
+    }
+  },
+  {
+    "test": "Sahte_dosya_formati",
+    "status_code": 415,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "FORMAT_MISMATCH",
+        "message": "Dosya formatı, uzantısı veya MIME türü uyuşmuyor."
+      }
+    }
+  },
+  {
+    "test": "Kucuk_goruntu",
+    "status_code": 422,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "INVALID_IMAGE_DIMENSIONS",
+        "message": "Görüntü boyutları izin verilen sınırların dışında."
+      }
+    }
+  },
+  {
+    "test": "Buyuk_kenar_uzunlugu",
+    "status_code": 422,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "INVALID_IMAGE_DIMENSIONS",
+        "message": "Görüntü boyutları izin verilen sınırların dışında."
+      }
+    }
+  },
+  {
+    "test": "Dosya_boyutu_siniri",
+    "status_code": 413,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "FILE_TOO_LARGE",
+        "message": "Dosya boyutu sınırı aşıldı."
+      }
+    }
+  },
+  {
+    "test": "Missing_file",
+    "status_code": 422,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "İstek alanları eksik veya geçersiz."
+      }
+    }
+  },
+  {
+    "test": "Unknown_endpoint",
+    "status_code": 404,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "HTTP_ERROR",
+        "message": "HTTP isteği gerçekleştirilemedi."
+      }
+    }
+  }
+]

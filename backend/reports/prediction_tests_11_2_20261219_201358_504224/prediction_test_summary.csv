@@ -1,0 +1,7 @@
+image_id,selection_reason,reference_objects,predicted_objects,width,height,inference_time_ms,json_file,visual_file
+China_Drone_000970,D00,2,1,512,512,14827.255,China_Drone_000970.json,China_Drone_000970.png
+China_Drone_001004,D10,3,3,512,512,209.271,China_Drone_001004.json,China_Drone_001004.png
+India_002821,D20,2,1,720,720,205.595,India_002821.json,India_002821.png
+Czech_002365,D40,1,1,600,600,218.2,Czech_002365.json,Czech_002365.png
+Czech_002856,negative_reference,0,0,600,600,194.15,Czech_002856.json,Czech_002856.png
+Japan_000571,negative_reference,0,0,600,600,200.51,Japan_000571.json,Japan_000571.png

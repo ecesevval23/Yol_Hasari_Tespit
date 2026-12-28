@@ -1,0 +1,97 @@
+[
+  {
+    "relative_path": "API_DOKUMANTASYONU.md",
+    "size_bytes": 6799,
+    "sha256": "639de87e6a039890c89826e92fdbc0ba2df13fe5a802f02700149f96ad3fb443"
+  },
+  {
+    "relative_path": "MOBIL_GELISTIRICI_REHBERI.md",
+    "size_bytes": 1578,
+    "sha256": "fff0c00d87c3bc7281163813d6d47732c93c6baa3b59a0e36e6256ef3876936c"
+  },
+  {
+    "relative_path": "documentation_report.json",
+    "size_bytes": 1733,
+    "sha256": "6742742841c66fe47b521e05a18a1582137cb2d5e399445ae93fd50814054b62"
+  },
+  {
+    "relative_path": "examples/classes.json",
+    "size_bytes": 455,
+    "sha256": "741185cde339e27df1ee1fda98faacdac5821a965d55edb2f30c8c3117fcbefc"
+  },
+  {
+    "relative_path": "examples/error_01_empty_file.json",
+    "size_bytes": 109,
+    "sha256": "f6064b1ba5a7f7d4a5030767ec0d28a6fae7437d876961adbf006027c34fb52d"
+  },
+  {
+    "relative_path": "examples/error_02_invalid_image.json",
+    "size_bytes": 135,
+    "sha256": "914c6333796d49778ee9b301e9f8e5a0f1db188c97bbe6ac8981f799a1640693"
+  },
+  {
+    "relative_path": "examples/error_03_unsupported_media_type.json",
+    "size_bytes": 136,
+    "sha256": "770c292d5103ca09808f9831176431b4dfc0d8f38f88113e935b16bb68c26a75"
+  },
+  {
+    "relative_path": "examples/error_04_unsupported_extension.json",
+    "size_bytes": 127,
+    "sha256": "21011a036dc14a9db31af78e9655996eba130d011d23c47c985dac0af693155b"
+  },
+  {
+    "relative_path": "examples/error_05_format_mismatch.json",
+    "size_bytes": 144,
+    "sha256": "87899e7b74d2b9b96a618cf20b264929b05ed4fb03e60e899ef920c1a3421941"
+  },
+  {
+    "relative_path": "examples/error_06_invalid_image_dimensions.json",
+    "size_bytes": 158,
+    "sha256": "a910caa1304e82d1ffa8e27fbc6c2dae4acf0226ca7c2dd72101fbe2516587b2"
+  },
+  {
+    "relative_path": "examples/error_07_invalid_image_dimensions.json",
+    "size_bytes": 158,
+    "sha256": "a910caa1304e82d1ffa8e27fbc6c2dae4acf0226ca7c2dd72101fbe2516587b2"
+  },
+  {
+    "relative_path": "examples/error_08_file_too_large.json",
+    "size_bytes": 121,
+    "sha256": "62fc948afb60aa85d9313cb8e36afec64cf2ddd03d1be69d0bf22db1bd9bb163"
+  },
+  {
+    "relative_path": "examples/error_09_invalid_request.json",
+    "size_bytes": 127,
+    "sha256": "6140154a08d517175c30a87b3c79781b9516f3533b7ccfae4529b01cca50b8c7"
+  },
+  {
+    "relative_path": "examples/error_10_http_error.json",
+    "size_bytes": 119,
+    "sha256": "d4aa71cb081385d888a1852c95e204a34db55c490f252c24bb4300bf2ef50e0b"
+  },
+  {
+    "relative_path": "examples/health_success.json",
+    "size_bytes": 187,
+    "sha256": "fe8df3b97162cc821fe2b0f56450a98710955aab6e45214ed572b128316911f1"
+  },
+  {
+    "relative_path": "examples/prediction_no_damage.json",
+    "size_bytes": 298,
+    "sha256": "df2876e7d6722bdbe0c3db966bbadcc7bd6db0d1ab40015ccad28afa2192b5a2"
+  },
+  {
+    "relative_path": "examples/prediction_success.json",
+    "size_bytes": 601,
+    "sha256": "f9a72f961d8a2c4e47a1949b1c1ed4bb7e2d8ae004013a5573bcc19f4fef426e"
+  },
+  {
+    "relative_path": "mobile_api_contract.json",
+    "size_bytes": 3536,
+    "sha256": "50825c509034440cc991efe90bc27b8f56439ef516f0d91bd60f7849bf347ad5"
+  },
+  {
+    "relative_path": "openapi.json",
+    "size_bytes": 8674,
+    "sha256": "077bbeef36156ea6a26695faa31298e6a911edbcff6900121abded6c4aa34a70"
+  }
+]

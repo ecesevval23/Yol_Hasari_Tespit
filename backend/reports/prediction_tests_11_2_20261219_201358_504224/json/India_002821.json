@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "model": "YOLOv8n",
+  "model_version": "1.0.0",
+  "image_width": 720,
+  "image_height": 720,
+  "damage_count": 1,
+  "confidence_threshold": 0.25,
+  "bbox_format": "xyxy",
+  "bbox_coordinate_system": "original_image_pixels",
+  "inference_time_ms": 205.595,
+  "detections": [
+    {
+      "class_id": 3,
+      "class_name": "D40",
+      "damage_name": "Çukur",
+      "confidence": 0.26667869091033936,
+      "bbox": {
+        "x_min": 420.1114196777344,
+        "y_min": 321.5528259277344,
+        "x_max": 455.2991027832031,
+        "y_max": 348.7500305175781
+      }
+    }
+  ]
+}

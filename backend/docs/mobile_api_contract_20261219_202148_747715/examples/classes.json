@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "class_count": 4,
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "D00",
+      "damage_name": "Boyuna çatlak"
+    },
+    {
+      "class_id": 1,
+      "class_name": "D10",
+      "damage_name": "Enine çatlak"
+    },
+    {
+      "class_id": 2,
+      "class_name": "D20",
+      "damage_name": "Timsah sırtı çatlak"
+    },
+    {
+      "class_id": 3,
+      "class_name": "D40",
+      "damage_name": "Çukur"
+    }
+  ]
+}

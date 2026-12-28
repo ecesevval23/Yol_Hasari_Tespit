@@ -1,0 +1,22 @@
+[
+  {
+    "relative_path": "NIHAI_BACKEND_RAPORU.md",
+    "size_bytes": 1590,
+    "sha256": "1545979db87df5e6c17d3e60b6454ab6839adf23436fccd546da731e9c01496d"
+  },
+  {
+    "relative_path": "backend_file_manifest.json",
+    "size_bytes": 14009,
+    "sha256": "18b51a40617cb249f3b277523fb476ee0a77acb02b78aecc160b82abbb16271e"
+  },
+  {
+    "relative_path": "nihai_backend_raporu.json",
+    "size_bytes": 5275,
+    "sha256": "999fdad14a86e1c802e156557c4983ef09b460920a0f5cfddf5d5f0761449cae"
+  },
+  {
+    "relative_path": "previous_checkpoints.json",
+    "size_bytes": 2203,
+    "sha256": "c3ac93a022a464b1eaef4a77bd519346769e4ea811b356eef8c54585ff05f651"
+  }
+]

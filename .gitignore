@@ -1,0 +1,28 @@
+# Buyuk ham veri seti, yedekler ve egitim/analiz ciktilari
+raw_data/
+backups/
+results/
+model_training/
+integration/
+model_evaluation/
+notebook_backups/
+*.bin
+*.zip
+
+# Proje disi dosyalar
+*.ipynb
+*.docx
+WhatsApp Image*.jpeg
+
+# Python / Backend
+backend/.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# React Native / Expo
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+*.log
