@@ -259,14 +259,21 @@ export const RecordsScreen: React.FC<Props> = ({
                       style={styles.smallAction}
                       onPress={() => handleExportPdf([rec])}
                     >
-                      <Ionicons name="document-text-outline" size={18} color="#1D4ED8" />
+                      <Ionicons name="document-text-outline" size={16} color="#1D4ED8" />
                       <Text style={styles.smallActionText}>PDF</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={styles.smallAction}
+                      onPress={() => handleExportJson([rec])}
+                    >
+                      <Ionicons name="code-slash-outline" size={16} color="#1D4ED8" />
+                      <Text style={styles.smallActionText}>JSON</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={styles.smallAction}
                       onPress={() => shareRecordsSummary([rec])}
                     >
-                      <Ionicons name="share-social-outline" size={18} color="#1D4ED8" />
+                      <Ionicons name="share-social-outline" size={16} color="#1D4ED8" />
                       <Text style={styles.smallActionText}>
                         {lang === 'tr' ? 'Paylaş' : 'Share'}
                       </Text>
@@ -436,27 +443,27 @@ const styles = StyleSheet.create({
   noDamageBadge: { fontSize: 13, color: '#64748B' },
   noteText: { fontSize: 13, color: '#334155' },
   pendingTag: { fontSize: 13, fontWeight: '700', color: '#D97706' },
-  cardActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10 },
+  cardActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8 },
   smallAction: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    gap: 5,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
     borderRadius: 10,
     backgroundColor: '#EFF6FF',
   },
-  smallActionText: { fontSize: 14, fontWeight: '700', color: '#1D4ED8' },
+  smallActionText: { fontSize: 13, fontWeight: '700', color: '#1D4ED8' },
   smallActionDanger: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    gap: 5,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
     borderRadius: 10,
     backgroundColor: '#FEF2F2',
   },
-  smallActionDangerText: { fontSize: 14, fontWeight: '700', color: '#DC2626' },
+  smallActionDangerText: { fontSize: 13, fontWeight: '700', color: '#DC2626' },
   syncBtn: {
     height: 44,
     flexDirection: 'row',
