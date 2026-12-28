@@ -385,11 +385,14 @@ export const AnalyzeScreen: React.FC<Props> = ({
                     ? `${t.exifLocationTag}: ${formatCoordinates(location, t.noLocation)}`
                     : formatCoordinates(location, t.noLocation)}
                 </Text>
+                <Ionicons name="refresh" size={16} color="#1D4ED8" />
               </TouchableOpacity>
 
               <TouchableOpacity style={styles.retakeBtn} onPress={resetAll}>
-                <Ionicons name="refresh" size={18} color="#475569" />
-                <Text style={styles.retakeText}>{t.changePhoto}</Text>
+                <Ionicons name="camera-reverse-outline" size={18} color="#475569" />
+                <Text style={styles.retakeText}>
+                  {lang === 'tr' ? 'Yeni Fotoğraf' : 'New Photo'}
+                </Text>
               </TouchableOpacity>
             </View>
           </View>

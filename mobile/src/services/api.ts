@@ -1,3 +1,4 @@
+import { File, UploadType } from 'expo-file-system';
 import {
   ApiErrorResponse,
   DAMAGE_CLASSES,
@@ -42,12 +43,13 @@ async function fetchWithTimeout(
   } catch (err: unknown) {
     if (err instanceof Error && err.name === 'AbortError') {
       throw new ApiClientError(
-        `Sunucu yanıt süresi aşıldı (${Math.round(timeoutMs / 1000)} sn). Sunucunun çalıştığını ve aynı ağda olduğunuzu kontrol edin.`,
+        `Sunucu yanıt süresi aşıldı (${Math.round(timeoutMs / 1000)} sn). Sunucu uykudan uyanıyor olabilir; lütfen tekrar deneyin.`,
         { code: 'TIMEOUT', isNetworkError: true }
       );
     }
+    const detail = err instanceof Error ? ` (${err.message})` : '';
     throw new ApiClientError(
-      'Sunucuya bağlanılamadı. İnternet/Wi-Fi bağlantınızı ve Ayarlar ekranındaki sunucu adresini kontrol edin.',
+      `Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.${detail}`,
       { code: 'NETWORK_ERROR', isNetworkError: true }
     );
   } finally {
@@ -78,36 +80,45 @@ function mapHttpError(status: number, body?: ApiErrorResponse | null): ApiClient
         code: 'FILE_TOO_LARGE',
       });
     case 415:
-      return new ApiClientError('Desteklenmeyen görüntü formatı. Sadece JPEG ve PNG desteklenir.', {
-        statusCode: 415,
-        code: 'UNSUPPORTED_MEDIA_TYPE',
-      });
+      return new ApiClientError(
+        'Desteklenmeyen görüntü formatı. Sadece JPEG ve PNG desteklenir.',
+        {
+          statusCode: 415,
+          code: 'UNSUPPORTED_MEDIA_TYPE',
+        }
+      );
     case 422:
       return new ApiClientError('Geçersiz istek veya görüntü boyutları sınır dışında.', {
         statusCode: 422,
         code: 'UNPROCESSABLE_ENTITY',
       });
     case 503:
-      return new ApiClientError('Yapay zeka modeli henüz hazır değil. Birkaç saniye sonra tekrar deneyin.', {
-        statusCode: 503,
-        code: 'MODEL_NOT_READY',
-      });
+      return new ApiClientError(
+        'Yapay zeka modeli henüz hazır değil. Birkaç saniye sonra tekrar deneyin.',
+        {
+          statusCode: 503,
+          code: 'MODEL_NOT_READY',
+        }
+      );
     case 500:
       return new ApiClientError('Sunucu iç hatası oluştu. Lütfen tekrar deneyin.', {
         statusCode: 500,
         code: 'INTERNAL_ERROR',
       });
     default:
-      return new ApiClientError(`Sunucu beklenmeyen durum kodu döndürdü (HTTP ${status}).`, {
-        statusCode: status,
-        code: `HTTP_${status}`,
-      });
+      return new ApiClientError(
+        `Sunucu beklenmeyen durum kodu döndürdü (HTTP ${status}).`,
+        {
+          statusCode: status,
+          code: `HTTP_${status}`,
+        }
+      );
   }
 }
 
 export async function checkServerHealth(
   apiBaseUrl: string,
-  timeoutMs = 8000
+  timeoutMs = 60000
 ): Promise<HealthResponse> {
   const base = normalizeBaseUrl(apiBaseUrl);
   const res = await fetchWithTimeout(`${base}/health`, { method: 'GET' }, timeoutMs);
@@ -119,48 +130,73 @@ export async function checkServerHealth(
   return json as HealthResponse;
 }
 
+/**
+ * Uploads the prepared road image using expo-file-system's native multipart uploader
+ * (OkHttp on Android / URLSession on iOS), avoiding React Native fetch FormData issues.
+ */
 export async function predictRoadDamage(
   apiBaseUrl: string,
   imageUri: string,
-  timeoutMs = 30000
+  timeoutMs = 75000
 ): Promise<{ response: PredictionResponse; roundTripMs: number }> {
   const base = normalizeBaseUrl(apiBaseUrl);
-  const formData = new FormData();
-
-  const filename = imageUri.split('/').pop() || 'road_photo.jpg';
-  const ext = filename.split('.').pop()?.toLowerCase();
+  const ext = imageUri.split('.').pop()?.toLowerCase();
   const mimeType = ext === 'png' ? 'image/png' : 'image/jpeg';
 
-  formData.append('file', {
-    uri: imageUri,
-    name: ext === 'png' ? filename : filename.replace(/\.[^.]+$/, '') + '.jpg',
-    type: mimeType,
-  } as unknown as Blob);
-
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   const startedAt = Date.now();
-  const res = await fetchWithTimeout(
-    `${base}/predict`,
-    {
-      method: 'POST',
-      body: formData,
+
+  try {
+    const file = new File(imageUri);
+    const result = await file.upload(`${base}/predict`, {
+      httpMethod: 'POST',
+      uploadType: UploadType.MULTIPART,
+      fieldName: 'file',
+      mimeType,
       headers: {
         Accept: 'application/json',
       },
-    },
-    timeoutMs
-  );
-  const roundTripMs = Date.now() - startedAt;
+      signal: controller.signal,
+    });
 
-  const json = await res.json().catch(() => null);
+    const roundTripMs = Date.now() - startedAt;
+    let json: PredictionResponse | ApiErrorResponse | null = null;
+    try {
+      json = JSON.parse(result.body);
+    } catch {
+      json = null;
+    }
 
-  if (!res.ok || !json || json.success === false) {
-    throw mapHttpError(res.status, json);
+    if (result.status < 200 || result.status >= 300 || !json || json.success === false) {
+      throw mapHttpError(
+        result.status,
+        json && json.success === false ? json : null
+      );
+    }
+
+    return {
+      response: json as PredictionResponse,
+      roundTripMs,
+    };
+  } catch (err: unknown) {
+    if (err instanceof ApiClientError) {
+      throw err;
+    }
+    if (err instanceof Error && err.name === 'AbortError') {
+      throw new ApiClientError(
+        `Sunucu yanıt süresi aşıldı (${Math.round(timeoutMs / 1000)} sn). Sunucu uykudan uyanıyor olabilir; lütfen tekrar deneyin.`,
+        { code: 'TIMEOUT', isNetworkError: true }
+      );
+    }
+    const detail = err instanceof Error ? ` (${err.message})` : '';
+    throw new ApiClientError(
+      `Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.${detail}`,
+      { code: 'NETWORK_ERROR', isNetworkError: true }
+    );
+  } finally {
+    clearTimeout(timer);
   }
-
-  return {
-    response: json as PredictionResponse,
-    roundTripMs,
-  };
 }
 
 export async function mockPredictRoadDamage(
