@@ -257,6 +257,13 @@ export const RecordsScreen: React.FC<Props> = ({
                   <View style={styles.cardActions}>
                     <TouchableOpacity
                       style={styles.smallAction}
+                      onPress={() => handleExportPdf([rec])}
+                    >
+                      <Ionicons name="document-text-outline" size={18} color="#1D4ED8" />
+                      <Text style={styles.smallActionText}>PDF</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={styles.smallAction}
                       onPress={() => shareRecordsSummary([rec])}
                     >
                       <Ionicons name="share-social-outline" size={18} color="#1D4ED8" />
