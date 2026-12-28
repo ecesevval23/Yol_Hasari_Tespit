@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Image,
   ScrollView,
@@ -7,13 +7,14 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import MapView, { Marker, Region } from 'react-native-maps';
+import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import { Ionicons } from '@expo/vector-icons';
 import {
   DAMAGE_CLASS_LIST,
   DAMAGE_CLASSES,
   DamageClassCode,
   DamageRecord,
+  GeoLocation,
 } from '../types/damage';
 import { captureCurrentLocation, formatCoordinates } from '../services/locationHelper';
 import { exportRecordsAsPdf } from '../services/reportExport';
@@ -25,19 +26,22 @@ interface Props {
   onPressNewScan: () => void;
 }
 
-const DEFAULT_REGION: Region = {
-  latitude: 38.6748,
-  longitude: 39.2225,
-  latitudeDelta: 0.06,
-  longitudeDelta: 0.06,
-};
+const ELAZIG_CENTER = { lat: 38.6748, lng: 39.2225 };
 
 export const MapScreen: React.FC<Props> = ({ records, lang, onPressNewScan }) => {
   const t = STRINGS[lang].map;
   const dmgNames = DAMAGE_TRANSLATIONS[lang];
-  const mapRef = useRef<MapView | null>(null);
+
   const [filterCode, setFilterCode] = useState<DamageClassCode | 'ALL'>('ALL');
   const [selectedRecord, setSelectedRecord] = useState<DamageRecord | null>(null);
+  const [userLoc, setUserLoc] = useState<GeoLocation | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      const res = await captureCurrentLocation();
+      if (res.location) setUserLoc(res.location);
+    })();
+  }, []);
 
   const geoRecords = useMemo(() => {
     return records.filter((rec) => {
@@ -49,39 +53,100 @@ export const MapScreen: React.FC<Props> = ({ records, lang, onPressNewScan }) =>
     });
   }, [records, filterCode]);
 
-  useEffect(() => {
-    if (geoRecords.length > 0) return;
-    (async () => {
-      const res = await captureCurrentLocation();
-      if (res.location && mapRef.current) {
-        mapRef.current.animateToRegion(
-          {
-            latitude: res.location.latitude,
-            longitude: res.location.longitude,
-            latitudeDelta: 0.02,
-            longitudeDelta: 0.02,
-          },
-          500
-        );
+  const mapHtml = useMemo(() => {
+    const center = geoRecords[0]?.location
+      ? { lat: geoRecords[0].location.latitude, lng: geoRecords[0].location.longitude }
+      : userLoc
+      ? { lat: userLoc.latitude, lng: userLoc.longitude }
+      : ELAZIG_CENTER;
+
+    const markersData = geoRecords.map((rec) => {
+      const active = rec.detections.filter((d) => d.status !== 'rejected');
+      const firstActive = active[0];
+      const color = firstActive
+        ? DAMAGE_CLASSES[firstActive.finalClassCode].color
+        : '#16A34A';
+      const label =
+        active.length > 0
+          ? active.map((d) => dmgNames[d.finalClassCode].name).join(', ')
+          : t.noApprovedDamage;
+      return {
+        id: rec.id,
+        lat: rec.location!.latitude,
+        lng: rec.location!.longitude,
+        color,
+        label,
+      };
+    });
+
+    const userDot = userLoc
+      ? { lat: userLoc.latitude, lng: userLoc.longitude }
+      : null;
+
+    return `<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: #E2E8F0; }
+    .pin {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 3px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    }
+    .user-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #2563EB; border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(37,99,235,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    var map = L.map('map', { zoomControl: true }).setView([${center.lat}, ${center.lng}], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    var userDot = ${JSON.stringify(userDot)};
+    if (userDot) {
+      var uIcon = L.divIcon({ className: '', html: '<div class="user-dot"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
+      L.marker([userDot.lat, userDot.lng], { icon: uIcon }).addTo(map);
+    }
+
+    var markers = ${JSON.stringify(markersData)};
+    markers.forEach(function(m) {
+      var icon = L.divIcon({
+        className: '',
+        html: '<div class="pin" style="background:' + m.color + '"></div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+      var mk = L.marker([m.lat, m.lng], { icon: icon }).addTo(map);
+      mk.on('click', function() {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'select', id: m.id }));
+        }
+      });
+    });
+  </script>
+</body>
+</html>`;
+  }, [geoRecords, userLoc, dmgNames, t.noApprovedDamage]);
+
+  const handleWebViewMessage = (event: WebViewMessageEvent) => {
+    try {
+      const data = JSON.parse(event.nativeEvent.data);
+      if (data?.type === 'select' && data?.id) {
+        const found = records.find((r) => r.id === data.id) ?? null;
+        setSelectedRecord(found);
       }
-    })();
-  }, [geoRecords.length]);
-
-  const initialRegion: Region = useMemo(() => {
-    const first = geoRecords[0]?.location;
-    if (!first) return DEFAULT_REGION;
-    return {
-      latitude: first.latitude,
-      longitude: first.longitude,
-      latitudeDelta: 0.03,
-      longitudeDelta: 0.03,
-    };
-  }, [geoRecords]);
-
-  const getPinColor = (rec: DamageRecord): string => {
-    const firstActive = rec.detections.find((d) => d.status !== 'rejected');
-    if (!firstActive) return '#16A34A';
-    return DAMAGE_CLASSES[firstActive.finalClassCode].color;
+    } catch {
+      // Ignore malformed message
+    }
   };
 
   return (
@@ -126,37 +191,14 @@ export const MapScreen: React.FC<Props> = ({ records, lang, onPressNewScan }) =>
         ))}
       </ScrollView>
 
-      <MapView
-        ref={mapRef}
+      <WebView
         style={styles.map}
-        initialRegion={initialRegion}
-        showsUserLocation
-        showsMyLocationButton
-      >
-        {geoRecords.map((rec) => {
-          const active = rec.detections.filter((d) => d.status !== 'rejected');
-          const title =
-            active.length > 0
-              ? active.map((d) => dmgNames[d.finalClassCode].name).join(', ')
-              : t.noApprovedDamage;
-
-          return (
-            <Marker
-              key={rec.id}
-              coordinate={{
-                latitude: rec.location!.latitude,
-                longitude: rec.location!.longitude,
-              }}
-              pinColor={getPinColor(rec)}
-              title={title}
-              description={new Date(rec.createdAt).toLocaleString(
-                lang === 'tr' ? 'tr-TR' : 'en-US'
-              )}
-              onPress={() => setSelectedRecord(rec)}
-            />
-          );
-        })}
-      </MapView>
+        originWhitelist={['*']}
+        source={{ html: mapHtml }}
+        onMessage={handleWebViewMessage}
+        javaScriptEnabled
+        domStorageEnabled
+      />
 
       {!selectedRecord && (
         <TouchableOpacity
