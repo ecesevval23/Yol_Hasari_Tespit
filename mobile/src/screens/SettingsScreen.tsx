@@ -87,7 +87,7 @@ export const SettingsScreen: React.FC<Props> = ({ settings, onUpdateSettings }) 
     const subject = encodeURIComponent(
       lang === 'tr' ? 'Yol Hasarı Tespit - Geri Bildirim' : 'Road Damage App - Feedback'
     );
-    Linking.openURL(`mailto:yolhasaritespit@example.com?subject=${subject}`).catch(
+    Linking.openURL(`mailto:ecesevvalbingol23@gmail.com?subject=${subject}`).catch(
       () => {}
     );
   };

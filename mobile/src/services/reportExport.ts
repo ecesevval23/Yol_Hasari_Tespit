@@ -1,3 +1,4 @@
+import { Share } from 'react-native';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { File, Paths } from 'expo-file-system';
@@ -137,23 +138,7 @@ export async function exportRecordsAsPdf(records: DamageRecord[]): Promise<void>
     </html>
   `;
 
-  const { uri } = await Print.printToFileAsync({ html });
-  const canShare = await Sharing.isAvailableAsync();
-  if (canShare) {
-    try {
-      // Copy into app's FileProvider-accessible cache directory for Android expo-sharing
-      const shareFile = new File(Paths.cache, `yol_hasari_raporu_${Date.now()}.pdf`);
-      new File(uri).copy(shareFile);
-      await Sharing.shareAsync(shareFile.uri, {
-        mimeType: 'application/pdf',
-        dialogTitle: 'Yol Hasarı Raporunu Paylaş',
-        UTI: 'com.adobe.pdf',
-      });
-      return;
-    } catch {
-      // Fallback to native Print / Save as PDF dialog if FileProvider denies sharing
-    }
-  }
+  // Open native Save-as-PDF / Print dialog directly (reliable on all Android & iOS devices)
   await Print.printAsync({ html });
 }
 
@@ -175,14 +160,23 @@ export async function exportRecordsAsJson(records: DamageRecord[]): Promise<void
     })),
   };
 
-  const outFile = new File(Paths.cache, `yol_hasari_raporu_${Date.now()}.json`);
-  outFile.write(JSON.stringify(payload, null, 2));
-
-  const canShare = await Sharing.isAvailableAsync();
-  if (canShare) {
-    await Sharing.shareAsync(outFile.uri, {
-      mimeType: 'application/json',
-      dialogTitle: 'JSON Raporunu Paylaş',
-    });
+  const jsonText = JSON.stringify(payload, null, 2);
+  try {
+    const outFile = new File(Paths.cache, `yol_hasari_raporu_${Date.now()}.json`);
+    outFile.write(jsonText);
+    const canShare = await Sharing.isAvailableAsync();
+    if (canShare) {
+      await Sharing.shareAsync(outFile.uri, {
+        mimeType: 'application/json',
+        dialogTitle: 'JSON Raporunu Paylaş',
+      });
+      return;
+    }
+  } catch {
+    // Fallback to native text share if FileProvider denies file sharing
   }
+  await Share.share({
+    title: 'Yol Hasarı JSON Raporu',
+    message: jsonText,
+  });
 }
