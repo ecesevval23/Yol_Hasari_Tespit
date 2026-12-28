@@ -140,12 +140,21 @@ export async function exportRecordsAsPdf(records: DamageRecord[]): Promise<void>
   const { uri } = await Print.printToFileAsync({ html });
   const canShare = await Sharing.isAvailableAsync();
   if (canShare) {
-    await Sharing.shareAsync(uri, {
-      mimeType: 'application/pdf',
-      dialogTitle: 'Yol Hasarı Raporunu Paylaş',
-      UTI: 'com.adobe.pdf',
-    });
+    try {
+      // Copy into app's FileProvider-accessible cache directory for Android expo-sharing
+      const shareFile = new File(Paths.cache, `yol_hasari_raporu_${Date.now()}.pdf`);
+      new File(uri).copy(shareFile);
+      await Sharing.shareAsync(shareFile.uri, {
+        mimeType: 'application/pdf',
+        dialogTitle: 'Yol Hasarı Raporunu Paylaş',
+        UTI: 'com.adobe.pdf',
+      });
+      return;
+    } catch {
+      // Fallback to native Print / Save as PDF dialog if FileProvider denies sharing
+    }
   }
+  await Print.printAsync({ html });
 }
 
 export async function exportRecordsAsJson(records: DamageRecord[]): Promise<void> {

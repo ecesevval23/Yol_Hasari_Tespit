@@ -35,6 +35,7 @@ import {
 } from '../services/locationHelper';
 import { persistImageLocally } from '../services/storage';
 import { DetectionOverlay } from '../components/DetectionOverlay';
+import { LocationPickerModal } from '../components/LocationPickerModal';
 import { DAMAGE_TRANSLATIONS, STRINGS } from '../i18n/translations';
 
 interface PendingReviewPayload {
@@ -70,6 +71,7 @@ export const AnalyzeScreen: React.FC<Props> = ({
   const [image, setImage] = useState<PreparedImage | null>(null);
   const [location, setLocation] = useState<GeoLocation | null>(null);
   const [locLoading, setLocLoading] = useState(false);
+  const [mapPickerVisible, setMapPickerVisible] = useState(false);
 
   const [analyzing, setAnalyzing] = useState(false);
   const [prediction, setPrediction] = useState<PredictionResponse | null>(null);
@@ -383,18 +385,46 @@ export const AnalyzeScreen: React.FC<Props> = ({
                     ? t.gettingLocation
                     : location?.source === 'exif'
                     ? `${t.exifLocationTag}: ${formatCoordinates(location, t.noLocation)}`
+                    : location?.source === 'manual'
+                    ? `${lang === 'tr' ? 'Seçilen' : 'Picked'}: ${formatCoordinates(location, t.noLocation)}`
                     : formatCoordinates(location, t.noLocation)}
                 </Text>
-                <Ionicons name="refresh" size={16} color="#1D4ED8" />
+                <Ionicons name="locate" size={18} color="#1D4ED8" />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.photoActionsRow}>
+              <TouchableOpacity
+                style={[styles.secondarySmallBtn, { flex: 1 }]}
+                onPress={() => setMapPickerVisible(true)}
+              >
+                <Ionicons name="map-outline" size={18} color="#1D4ED8" />
+                <Text style={styles.secondarySmallBtnText}>
+                  {lang === 'tr' ? 'Haritadan Seç' : 'Pick on Map'}
+                </Text>
               </TouchableOpacity>
 
-              <TouchableOpacity style={styles.retakeBtn} onPress={resetAll}>
+              <TouchableOpacity
+                style={[styles.retakeBtn, { flex: 1, justifyContent: 'center' }]}
+                onPress={resetAll}
+              >
                 <Ionicons name="camera-reverse-outline" size={18} color="#475569" />
                 <Text style={styles.retakeText}>
                   {lang === 'tr' ? 'Yeni Fotoğraf' : 'New Photo'}
                 </Text>
               </TouchableOpacity>
             </View>
+
+            <LocationPickerModal
+              visible={mapPickerVisible}
+              initialLocation={location}
+              lang={lang}
+              onConfirm={(loc) => {
+                setLocation(loc);
+                setMapPickerVisible(false);
+              }}
+              onClose={() => setMapPickerVisible(false)}
+            />
           </View>
 
           {!prediction && (
@@ -729,6 +759,18 @@ const styles = StyleSheet.create({
     backgroundColor: '#F1F5F9',
   },
   retakeText: { fontSize: 13, fontWeight: '700', color: '#475569' },
+  photoActionsRow: { flexDirection: 'row', gap: 10 },
+  secondarySmallBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 12,
+    backgroundColor: '#EFF6FF',
+  },
+  secondarySmallBtnText: { fontSize: 13, fontWeight: '700', color: '#1D4ED8' },
 
   actionStack: { gap: 10 },
   subtleBtn: {

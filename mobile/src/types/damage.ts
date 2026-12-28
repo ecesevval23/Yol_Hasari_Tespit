@@ -107,7 +107,7 @@ export interface GeoLocation {
   longitude: number;
   accuracy?: number | null;
   capturedAt: string;
-  source?: 'gps' | 'exif';
+  source?: 'gps' | 'exif' | 'manual';
 }
 
 export interface DamageRecord {

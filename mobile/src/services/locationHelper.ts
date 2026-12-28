@@ -66,7 +66,7 @@ export async function captureCurrentLocation(): Promise<{
     }
 
     const pos = await Location.getCurrentPositionAsync({
-      accuracy: Location.Accuracy.Balanced,
+      accuracy: Location.Accuracy.High,
     });
 
     return {
