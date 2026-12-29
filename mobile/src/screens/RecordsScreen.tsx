@@ -25,6 +25,7 @@ import {
 } from '../services/reportExport';
 import { mockPredictRoadDamage, predictRoadDamage } from '../services/api';
 import { DAMAGE_TRANSLATIONS, STRINGS } from '../i18n/translations';
+import { PhotoViewerModal } from '../components/PhotoViewerModal';
 
 interface Props {
   records: DamageRecord[];
@@ -59,6 +60,7 @@ export const RecordsScreen: React.FC<Props> = ({
   const [subTab, setSubTab] = useState<'verified' | 'queue'>('verified');
   const [syncingId, setSyncingId] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
+  const [viewerRecord, setViewerRecord] = useState<DamageRecord | null>(null);
 
   const totalDamages = useMemo(
     () =>
@@ -217,7 +219,12 @@ export const RecordsScreen: React.FC<Props> = ({
               return (
                 <View key={rec.id} style={styles.card}>
                   <View style={styles.row}>
-                    <Image source={{ uri: rec.imageUri }} style={styles.thumb} />
+                    <TouchableOpacity
+                      activeOpacity={0.85}
+                      onPress={() => setViewerRecord(rec)}
+                    >
+                      <Image source={{ uri: rec.imageUri }} style={styles.thumb} />
+                    </TouchableOpacity>
                     <View style={{ flex: 1, gap: 6 }}>
                       <Text style={styles.dateText}>
                         {new Date(rec.createdAt).toLocaleString(
@@ -353,6 +360,12 @@ export const RecordsScreen: React.FC<Props> = ({
           )}
         </ScrollView>
       )}
+
+      <PhotoViewerModal
+        record={viewerRecord}
+        lang={lang}
+        onClose={() => setViewerRecord(null)}
+      />
     </View>
   );
 };

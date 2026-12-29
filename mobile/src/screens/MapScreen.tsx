@@ -19,6 +19,7 @@ import {
 import { captureCurrentLocation, formatCoordinates } from '../services/locationHelper';
 import { shareRecordsSummary } from '../services/reportExport';
 import { DAMAGE_TRANSLATIONS, Language, STRINGS } from '../i18n/translations';
+import { PhotoViewerModal } from '../components/PhotoViewerModal';
 
 interface Props {
   records: DamageRecord[];
@@ -34,6 +35,7 @@ export const MapScreen: React.FC<Props> = ({ records, lang, onPressNewScan }) =>
 
   const [filterCode, setFilterCode] = useState<DamageClassCode | 'ALL'>('ALL');
   const [selectedRecord, setSelectedRecord] = useState<DamageRecord | null>(null);
+  const [viewerRecord, setViewerRecord] = useState<DamageRecord | null>(null);
   const [userLoc, setUserLoc] = useState<GeoLocation | null>(null);
 
   useEffect(() => {
@@ -215,11 +217,16 @@ export const MapScreen: React.FC<Props> = ({ records, lang, onPressNewScan }) =>
 
       {selectedRecord && (
         <View style={styles.detailCard}>
-          <Image
-            source={{ uri: selectedRecord.imageUri }}
-            style={styles.thumb}
-            resizeMode="cover"
-          />
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() => setViewerRecord(selectedRecord)}
+          >
+            <Image
+              source={{ uri: selectedRecord.imageUri }}
+              style={styles.thumb}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
           <View style={{ flex: 1, gap: 4 }}>
             <Text style={styles.detailTitle} numberOfLines={2}>
               {selectedRecord.detections
@@ -252,6 +259,12 @@ export const MapScreen: React.FC<Props> = ({ records, lang, onPressNewScan }) =>
           </View>
         </View>
       )}
+
+      <PhotoViewerModal
+        record={viewerRecord}
+        lang={lang}
+        onClose={() => setViewerRecord(null)}
+      />
     </View>
   );
 };
